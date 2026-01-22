@@ -35,8 +35,12 @@
                             </span>
                         </p>
                         <p><strong>Pembayaran:</strong> 
-                            <span class="badge badge-<?php echo $purchase->payment_status == 'paid' ? 'success' : 'danger'; ?>">
-                                <?php echo ucfirst($purchase->payment_status); ?>
+                            <?php 
+                                $payment_text = $purchase->payment_status == 'paid' ? 'Lunas' : ($purchase->payment_status == 'partial' ? 'Dibayar Sebagian' : 'Belum Dibayar');
+                                $payment_badge = $purchase->payment_status == 'paid' ? 'success' : ($purchase->payment_status == 'partial' ? 'warning' : 'danger');
+                            ?>
+                            <span class="badge badge-<?php echo $payment_badge; ?>">
+                                <?php echo $payment_text; ?>
                             </span>
                         </p>
                     </div>

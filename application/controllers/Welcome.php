@@ -6,7 +6,7 @@ class Welcome extends CI_Controller {
 	public function __construct()
 	{
 		parent::__construct();
-		$this->load->helper(['url', 'auth']);
+		$this->load->helper(['url', 'auth', 'userprofile']);
 	}
 
 	public function index()
@@ -15,10 +15,19 @@ class Welcome extends CI_Controller {
 		$this->load->view('landing');
 	}
 
+	public function landing()
+	{
+		// Tampilkan landing page
+		$this->load->view('landing');
+	}
+
 	public function dashboard()
 	{
 		// Cek login menggunakan helper
 		require_login();
+
+		// Initialize user templates if not exist
+		initialize_user_templates();
 
 		// Load models
 		$this->load->model(['Product_model', 'Customer_model', 'Sales_model']);

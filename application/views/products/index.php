@@ -74,7 +74,7 @@
                                         <td><?php echo htmlspecialchars($product->category_name); ?></td>
                                         <td>Rp <?php echo number_format($product->price, 0, ',', '.'); ?></td>
                                         <td>
-                                            <?php if ($product->stock <= $product->min_stock) : ?>
+                                            <?php if ($product->stock < $product->min_stock) : ?>
                                                 <span class="badge badge-danger"><?php echo $product->stock; ?></span>
                                             <?php else : ?>
                                                 <span class="badge badge-success"><?php echo $product->stock; ?></span>

@@ -53,9 +53,17 @@ $route['default_controller'] = 'welcome';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
 
+// Landing page route
+$route[''] = 'welcome/landing';
+$route['landing'] = 'welcome/landing';
+
 // Auth Routes
 $route['auth/login'] = 'auth/login';
 $route['auth/index'] = 'auth/index';
 $route['auth/confirm_login'] = 'auth/confirm_login';
 $route['auth/do_confirm_login'] = 'auth/do_confirm_login';
 $route['auth/logout'] = 'auth/logout';
+
+// Redirect Persediaan ke Produk (merged)
+$route['persediaan'] = 'produk';
+$route['persediaan/(.*)'] = 'produk/$1';

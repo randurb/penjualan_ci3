@@ -61,7 +61,7 @@
                         <a href="#" class="dropdown-item">
                             <i class="fas fa-user mr-2"></i> Profile
                         </a>
-                        <a href="#" class="dropdown-item">
+                        <a href="<?php echo base_url('usersettings'); ?>" class="dropdown-item">
                             <i class="fas fa-cog mr-2"></i> Pengaturan
                         </a>
                         <div class="dropdown-divider"></div>
@@ -104,19 +104,11 @@
                         <!-- Menu Header -->
                         <li class="nav-header">MENU</li>
                         
-                        <!-- Produk -->
+                        <!-- Produk & Persediaan -->
                         <li class="nav-item">
-                            <a href="<?php echo base_url('produk'); ?>" class="nav-link <?php echo (isset($page) && $page === 'produk' ? 'active' : ''); ?>">
-                                <i class="nav-icon fas fa-box"></i>
-                                <p>Produk</p>
-                            </a>
-                        </li>
-                        
-                        <!-- Persediaan -->
-                        <li class="nav-item">
-                            <a href="<?php echo base_url('persediaan'); ?>" class="nav-link <?php echo (isset($page) && $page === 'persediaan' ? 'active' : ''); ?>">
-                                <i class="nav-icon fas fa-warehouse"></i>
-                                <p>Persediaan</p>
+                            <a href="<?php echo base_url('produk'); ?>" class="nav-link <?php echo (isset($page) && ($page === 'produk' || $page === 'persediaan') ? 'active' : ''); ?>">
+                                <i class="nav-icon fas fa-cube"></i>
+                                <p>Produk & Persediaan</p>
                             </a>
                         </li>
                         

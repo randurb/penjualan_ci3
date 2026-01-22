@@ -168,7 +168,7 @@ function loadInventory() {
                     statusBadge = 'danger';
                     statusText = 'Habis';
                     out++;
-                } else if (p.stock <= p.min_stock) {
+                } else if (p.stock < p.min_stock) {
                     statusBadge = 'warning';
                     statusText = 'Rendah';
                     low++;

@@ -35,7 +35,7 @@ class Product_model extends CI_Model {
 
     public function get_low_stock()
     {
-        $this->db->where('stock <= min_stock');
+        $this->db->where('stock < min_stock');
         return $this->db->get($this->table)->result();
     }
 

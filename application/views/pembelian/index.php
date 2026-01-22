@@ -75,9 +75,9 @@
                         <div class="form-group">
                             <label>Status Pembayaran</label>
                             <select id="payment_status" class="form-control">
-                                <option value="unpaid">Unpaid</option>
-                                <option value="partial">Partial</option>
-                                <option value="paid">Paid</option>
+                                <option value="unpaid">Belum Dibayar</option>
+                                <option value="partial">Dibayar Sebagian</option>
+                                <option value="paid">Lunas</option>
                             </select>
                         </div>
                         <div class="form-group">
@@ -187,15 +187,17 @@ function loadPurchases() {
         if (res.data.length > 0) {
             $.each(res.data, function(i, p) {
                 var payBadge = p.payment_status == 'paid' ? 'success' : (p.payment_status == 'partial' ? 'warning' : 'danger');
+                var payText = p.payment_status == 'paid' ? 'Lunas' : (p.payment_status == 'partial' ? 'Dibayar Sebagian' : 'Belum Dibayar');
                 var statusBadge = p.status == 'received' ? 'success' : 'info';
+                var statusText = p.status == 'received' ? 'Diterima' : 'Pending';
                 html += '<tr>';
                 html += '<td>' + p.purchase_number + '</td>';
                 html += '<td>' + p.purchase_date + '</td>';
                 html += '<td>' + (p.supplier_name || '-') + '</td>';
                 html += '<td>' + p.total_items + '</td>';
                 html += '<td>Rp ' + numberFormat(p.total_amount) + '</td>';
-                html += '<td><span class="badge badge-' + payBadge + '">' + p.payment_status + '</span></td>';
-                html += '<td><span class="badge badge-' + statusBadge + '">' + p.status + '</span></td>';
+                html += '<td><span class="badge badge-' + payBadge + '">' + payText + '</span></td>';
+                html += '<td><span class="badge badge-' + statusBadge + '">' + statusText + '</span></td>';
                 html += '<td><button class="btn btn-info btn-xs" onclick="viewPurchase(' + p.id + ')"><i class="fas fa-eye"></i></button></td>';
                 html += '</tr>';
             });
